@@ -404,27 +404,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 59b61fd9c90da544d8f885615b6da4b1, type: 3}
       propertyPath: m_LocalScale.x
-      value: 29.706383
+      value: 23.479593
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 59b61fd9c90da544d8f885615b6da4b1, type: 3}
       propertyPath: m_LocalScale.y
-      value: 29.706383
+      value: 23.479593
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 59b61fd9c90da544d8f885615b6da4b1, type: 3}
       propertyPath: m_LocalScale.z
-      value: 29.706383
+      value: 23.479593
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 59b61fd9c90da544d8f885615b6da4b1, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1426.7
+      value: -285.8837
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 59b61fd9c90da544d8f885615b6da4b1, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 10.9
+      value: -0.869428
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 59b61fd9c90da544d8f885615b6da4b1, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1463.7836
+      value: -316.64276
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 59b61fd9c90da544d8f885615b6da4b1, type: 3}
       propertyPath: m_LocalRotation.w
@@ -943,7 +943,7 @@ MonoBehaviour:
   senseRange: 102.2
   loseSightTime: 3
   alertTime: 10
-  runSpeed: 100
+  runSpeed: 200
   attackRange: 125
   damage: 10
   fireInterval: 0.6

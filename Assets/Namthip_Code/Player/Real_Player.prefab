@@ -652,7 +652,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f78abe105735934fb5c4219df153a3b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LaserSight
-  player: {fileID: 5653434003952907930}
+  player: {fileID: 0}
   firePoint: {fileID: 0}
   hitMarker: {fileID: 0}
   maxDistance: 30
@@ -1802,10 +1802,10 @@ GameObject:
   - component: {fileID: 6461994717621888576}
   - component: {fileID: 8249340594602475609}
   - component: {fileID: 7605168095962609857}
-  - component: {fileID: 5653434003952907930}
   - component: {fileID: 4642664858420317675}
   - component: {fileID: 4072202513545176626}
   - component: {fileID: 6252702237118001104}
+  - component: {fileID: 6967601593540466419}
   m_Layer: 0
   m_Name: Real_Player
   m_TagString: Player
@@ -1897,33 +1897,6 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 1, z: 0}
---- !u!114 &5653434003952907930
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4653217811717592573}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5051f3be385f35947a845c2301c7a11c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  walkSpeed: 25
-  runSpeed: 50
-  aimWalkSpeed: 1.77
-  rotationSpeed: 12
-  gravity: -20
-  firePoint: {fileID: 0}
-  bulletPrefab: {fileID: 0}
-  fireRate: 0.3
-  bulletSpeed: 30
-  magazineSize: 12
-  reserveAmmo: 48
-  reloadTime: 1.8
-  currentAmmo: 0
-  animator: {fileID: 0}
-  cameraTransform: {fileID: 0}
 --- !u!114 &4642664858420317675
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1967,8 +1940,35 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFireEffect
   muzzleFlash: {fileID: 4714346081278941096}
-  shakePower: 0.08
+  shakePower: 0.5
   shakeDuration: 0.1
+--- !u!114 &6967601593540466419
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4653217811717592573}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5051f3be385f35947a845c2301c7a11c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  walkSpeed: 30
+  runSpeed: 45
+  aimWalkSpeed: 1.5
+  rotationSpeed: 12
+  gravity: -20
+  firePoint: {fileID: 0}
+  bulletPrefab: {fileID: 0}
+  fireRate: 0.15
+  bulletSpeed: 40
+  magazineSize: 12
+  reserveAmmo: 48
+  reloadTime: 1.8
+  currentAmmo: 0
+  animator: {fileID: 0}
+  cameraTransform: {fileID: 0}
 --- !u!1 &4829358151953560222
 GameObject:
   m_ObjectHideFlags: 0
