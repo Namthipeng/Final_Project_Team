@@ -12,6 +12,10 @@ public class MainMenu : MonoBehaviour
         Time.timeScale = 1f;                      // กันค้างถ้ากลับมาจากหน้าหยุดเกม
         Cursor.lockState = CursorLockMode.None;   // ให้เห็นเมาส์ในเมนู
         Cursor.visible = true;
+
+        if (levelPanel != null && transform.IsChildOf(levelPanel.transform)) return;
+        if (mainPanel != null && transform.IsChildOf(mainPanel.transform)) return;
+
         ShowMain();
     }
 
