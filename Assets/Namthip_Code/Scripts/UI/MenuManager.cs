@@ -5,6 +5,7 @@ public class MainMenu : MonoBehaviour
 {
     [SerializeField] private GameObject mainPanel;
     [SerializeField] private GameObject levelPanel;
+    [SerializeField] private GameObject settingsPanel;
     [SerializeField] private string firstLevelScene = "Level1";
 
     private void Start()
@@ -15,6 +16,7 @@ public class MainMenu : MonoBehaviour
 
         if (levelPanel != null && transform.IsChildOf(levelPanel.transform)) return;
         if (mainPanel != null && transform.IsChildOf(mainPanel.transform)) return;
+        if (settingsPanel != null && transform.IsChildOf(settingsPanel.transform)) return;
 
         ShowMain();
     }
@@ -24,16 +26,17 @@ public class MainMenu : MonoBehaviour
     // ใช้กับปุ่มเลือกด่าน: ใส่ชื่อ Scene เป็นพารามิเตอร์ใน OnClick
     public void LoadLevel(string sceneName) => SceneManager.LoadScene(sceneName);
 
-    public void ShowLevels()
-    {
-        mainPanel.SetActive(false);
-        levelPanel.SetActive(true);
-    }
+    public void ShowLevels() => Show(levelPanel);
 
-    public void ShowMain()
+    public void ShowSettings() => Show(settingsPanel);
+
+    public void ShowMain() => Show(mainPanel);
+
+    private void Show(GameObject target)
     {
-        levelPanel.SetActive(false);
-        mainPanel.SetActive(true);
+        GameObject[] panels = { mainPanel, levelPanel, settingsPanel };
+        foreach (var p in panels)
+            if (p != null) p.SetActive(p == target);
     }
 
     public void Quit()
