@@ -41,7 +41,8 @@ public class HealZone : MonoBehaviour
         used = true;
         hp.Heal(healToFull ? hp.Max : healAmount);
 
-        if (healSound != null) Play2D(healSound);
+        if (healSound != null) AudioManager.SFX(healSound);
+        else SfxLibrary.Heal();
         if (healEffect != null)
         {
             GameObject fx = Instantiate(healEffect, transform.position, Quaternion.identity);
@@ -71,16 +72,5 @@ public class HealZone : MonoBehaviour
     private void Start()
     {
         if (!AllIncludingHidden.Contains(this)) AllIncludingHidden.Add(this);
-    }
-
-    private static void Play2D(AudioClip clip, float volume = 1f)
-    {
-        GameObject go = new GameObject("HealSound");
-        AudioSource src = go.AddComponent<AudioSource>();
-        src.clip = clip;
-        src.volume = volume;
-        src.spatialBlend = 0f;
-        src.Play();
-        Destroy(go, clip.length + 0.1f);
     }
 }

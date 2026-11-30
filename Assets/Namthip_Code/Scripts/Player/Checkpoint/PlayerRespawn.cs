@@ -38,15 +38,28 @@ public class PlayerRespawn : MonoBehaviour
         if (animator == null) animator = GetComponentInChildren<Animator>();
     }
 
-    private void OnEnable()
-{
-    if (health != null) health.Died += Die;
-}
+    private int lastHealth = -1;
 
-private void OnDisable()
-{
-    if (health != null) health.Died -= Die;
-}
+    private void OnEnable()
+    {
+        if (health == null) return;
+        health.Died += Die;
+        health.Changed += OnHealthChanged;
+    }
+
+    private void OnDisable()
+    {
+        if (health == null) return;
+        health.Died -= Die;
+        health.Changed -= OnHealthChanged;
+    }
+
+    private void OnHealthChanged(int current, int max)
+    {
+        bool tookDamage = lastHealth >= 0 && current < lastHealth;
+        lastHealth = current;
+        if (tookDamage && current > 0) SfxLibrary.PlayerHurt();
+    }
 
     private void Start()
     {
@@ -67,6 +80,8 @@ private void OnDisable()
     {
         if (IsDead) return;
         IsDead = true;
+
+        SfxLibrary.PlayerDie();
 
         // 1) ล็อกการควบคุมใน PlayerController
         if (playerController != null) playerController.OnDeath();

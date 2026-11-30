@@ -80,6 +80,7 @@ public class Gun : MonoBehaviour
     private void Shoot()
     {
         if (muzzleLight != null) StartCoroutine(Flash());
+        SfxLibrary.PlayerShoot();
 
         if (!TryGetMouseHit(out RaycastHit hit))
         {

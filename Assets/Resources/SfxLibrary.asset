@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5793ed1510cfed4c9fd1014ebbd025d, type: 3}
+  m_Name: SfxLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::SfxLibrary
+  playerShoot: {fileID: 8300000, guid: 7a1788b10a259394b9019d21bef463ae, type: 3}
+  playerReload: {fileID: 8300000, guid: 2c0d44d49c31b3c43aa1296f8d683ff4, type: 3}
+  playerHurt: {fileID: 8300000, guid: 8b23b175a78d6b5458322e3a6c9905d0, type: 3}
+  playerDie: {fileID: 8300000, guid: 2b21ef916f6943c439b71a7c74568878, type: 3}
+  outOfAmmo: {fileID: 8300000, guid: 1ed8fb76fc64e4e46847348138782234, type: 3}
+  enemyShoot: {fileID: 8300000, guid: 99348524f0ef5b3469b6d1976f17370c, type: 3}
+  enemyHit: {fileID: 8300000, guid: 7c47b20bb9874304a809dc5580d403ba, type: 3}
+  enemyDie: {fileID: 8300000, guid: 566d2ea6240b489479a6e9fd608c2621, type: 3}
+  heal: {fileID: 8300000, guid: cfce0cea076109f478783201b2a9f57f, type: 3}
+  win: {fileID: 8300000, guid: d654174ef194bd7479bf4b8d8f753318, type: 3}
+  weaponVolume: 0.55
+  impactVolume: 0.9
+  pickupVolume: 1

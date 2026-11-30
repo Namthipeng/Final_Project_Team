@@ -66,6 +66,7 @@ public class LevelManager : MonoBehaviour
         Debug.Log("[Level] WIN! panel=" + winPanel);
 
         won = true;
+        SfxLibrary.Win();
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         Time.timeScale = 0f;

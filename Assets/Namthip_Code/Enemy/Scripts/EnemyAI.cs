@@ -184,6 +184,7 @@ public class EnemyAI : MonoBehaviour
         Debug.Log("Enemy Shoot, flash = " + muzzleFlash);   
         nextFireTime = Time.time + fireInterval;
         animator.SetTrigger(ShootHash);
+        SfxLibrary.EnemyShoot(Eye);
         if (muzzleFlash != null) muzzleFlash.Play();    
 
         Vector3 dir = (PlayerTarget - Eye).normalized;
@@ -257,6 +258,7 @@ public class EnemyAI : MonoBehaviour
         lastHealth = current;
 
         Debug.Log($"[Enemy] โดนยิง HP={current} tookDamage={tookDamage}");
+        if (tookDamage && current > 0) SfxLibrary.EnemyHit(transform.position);
         if (!tookDamage || current <= 0) return;
 
         FindPlayer();
@@ -272,7 +274,7 @@ public class EnemyAI : MonoBehaviour
     {
         if (state == State.Dead) return;   // กันถูกเรียกซ้ำ
 
-        
+        SfxLibrary.EnemyDie(transform.position);
         state = State.Dead;
 
         // หยุด NavMeshAgent ให้เด็ดขาด

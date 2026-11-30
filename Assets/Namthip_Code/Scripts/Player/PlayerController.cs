@@ -172,6 +172,7 @@ public class PlayerController : MonoBehaviour
             currentAmmo--;
             animator.SetTrigger(ShootHash);
             SpawnBullet();
+            SfxLibrary.PlayerShoot();
         }
     }
 
@@ -186,7 +187,11 @@ public class PlayerController : MonoBehaviour
     {
         if (isReloading) return;
         if (currentAmmo >= magazineSize) return;   // แม็กเต็มแล้ว
-        if (reserveAmmo <= 0) return;              // ไม่มีกระสุนสำรอง
+        if (reserveAmmo <= 0)
+        {
+            if (currentAmmo <= 0) SfxLibrary.OutOfAmmo();
+            return;   // ไม่มีกระสุนสำรอง
+        }
 
         StartCoroutine(ReloadRoutine());
     }
@@ -195,6 +200,7 @@ public class PlayerController : MonoBehaviour
     {
         isReloading = true;
         animator.SetTrigger(ReloadHash);
+        SfxLibrary.PlayerReload();
 
         yield return new WaitForSeconds(reloadTime);
 
