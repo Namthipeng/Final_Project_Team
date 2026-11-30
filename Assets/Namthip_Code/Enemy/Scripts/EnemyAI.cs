@@ -194,7 +194,16 @@ public class EnemyAI : MonoBehaviour
 
         Debug.DrawRay(Eye, dir * attackRange, Color.red, 0.1f);
 
-        if (!RaycastFirst(Eye, dir, attackRange * 1.5f, out RaycastHit hit)) return;
+        Vector3 from = muzzleFlash != null ? muzzleFlash.transform.position : Eye;
+
+        if (!RaycastFirst(Eye, dir, attackRange * 1.5f, out RaycastHit hit))
+        {
+            BulletTracerPool.Fire(from, Eye + dir * attackRange * 1.5f);
+            return;
+        }
+
+        BulletTracerPool.Fire(from, hit.point);
+
         if (hit.collider.GetComponentInParent<EnemyAI>() != null) return; // ไม่ทำร้ายพวกเดียวกัน
 
         hit.collider.GetComponentInParent<IDamageable>()?.TakeDamage(damage);

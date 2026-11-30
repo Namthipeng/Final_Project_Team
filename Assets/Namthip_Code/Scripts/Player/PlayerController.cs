@@ -16,9 +16,7 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
     [Header("Speed")]
-    public float walkSpeed = 2.5f;
-    public float runSpeed = 5f;
-    public float aimWalkSpeed = 1.5f;
+    public float moveSpeed = 65f;
     public float rotationSpeed = 12f;
     public float gravity = -20f;
 
@@ -33,6 +31,13 @@ public class PlayerController : MonoBehaviour
     public int reserveAmmo = 48;        // กระสุนสำรอง
     public float reloadTime = 1.8f;     // ให้ใกล้เคียงความยาวคลิปรีโหลด
     public int currentAmmo;
+
+    [Header("Crosshair")]
+    public Texture2D crosshairTexture;
+    public float crosshairSize = 34f;
+    public float crosshairGap = 5f;
+    public float crosshairThickness = 2f;
+    public Color crosshairColor = Color.white;
 
     [Header("References")]
     public Animator animator;
@@ -49,6 +54,8 @@ public class PlayerController : MonoBehaviour
     public bool IsDead => isDead;
     private int startReserveAmmo;
 
+    private int upperBodyLayer = -1;
+
     private static readonly int SpeedHash = Animator.StringToHash("Speed");
     private static readonly int IsAimingHash = Animator.StringToHash("IsAiming");
     private static readonly int ShootHash = Animator.StringToHash("Shoot");
@@ -63,9 +70,24 @@ public class PlayerController : MonoBehaviour
             cameraTransform = Camera.main.transform;
 
         // โค้ดคุมการเคลื่อนที่เอง ไม่ใช้ Root Motion จากท่าทาง
-        if (animator != null) animator.applyRootMotion = false;
+        if (animator != null)
+        {
+            animator.applyRootMotion = false;
+            upperBodyLayer = animator.GetLayerIndex("Upper Body");
+        }
         currentAmmo = magazineSize;
         startReserveAmmo = reserveAmmo;
+    }
+
+    void OnEnable()
+    {
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.None;
+    }
+
+    void OnDisable()
+    {
+        Cursor.visible = true;
     }
 
     void Update()
@@ -87,8 +109,10 @@ public class PlayerController : MonoBehaviour
     // 1) เล็งปืน
     void HandleAim()
     {
-        isAiming = Input.GetMouseButton(1);
-        animator.SetBool(IsAimingHash, isAiming);
+        isAiming = true;
+        animator.SetBool(IsAimingHash, true);
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.None;
     }
 
     // 2) ยืนปกติ / เดิน / วิ่ง
@@ -101,39 +125,24 @@ public class PlayerController : MonoBehaviour
         Vector3 input = new Vector3(h, 0f, v).normalized;
 
         // ทิศทางอิงตามกล้อง
-        Vector3 camForward = cameraTransform.forward;
-        Vector3 camRight = cameraTransform.right;
-        camForward.y = 0f;
-        camRight.y = 0f;
-        camForward.Normalize();
-        camRight.Normalize();
+        Vector3 camForward = CameraForwardOnGround();
+        Vector3 camRight = CameraRightOnGround();
 
         Vector3 moveDir = camForward * input.z + camRight * input.x;
-
-        // เลือกความเร็วตามสถานะ  
-        float targetSpeed;
-        if (isAiming) targetSpeed = aimWalkSpeed;
-        else if (Input.GetKey(KeyCode.LeftShift)) targetSpeed = runSpeed;
-        else targetSpeed = walkSpeed;
+        if (moveDir.sqrMagnitude > 1f) moveDir.Normalize();
 
         bool hasInput = input.sqrMagnitude > 0.01f;
-        float currentSpeed = hasInput ? targetSpeed : 0f;
+        float currentSpeed = hasInput ? moveSpeed : 0f;
 
         // หมุนตัวละคร
-        if (isAiming)
+        Vector3 faceDir = isAiming ? AimDirectionOnGround() : moveDir;
+        if (isAiming || hasInput)
         {
-            // ตอนเล็ง: หันไปทางที่กล้องมอง
-            if (camForward.sqrMagnitude > 0.001f)
+            if (faceDir.sqrMagnitude > 0.0001f)
             {
-                Quaternion aimRot = Quaternion.LookRotation(camForward);
-                transform.rotation = Quaternion.Slerp(transform.rotation, aimRot, rotationSpeed * Time.deltaTime);
+                Quaternion targetRot = Quaternion.LookRotation(faceDir);
+                transform.rotation = Quaternion.Slerp(transform.rotation, targetRot, rotationSpeed * Time.deltaTime);
             }
-        }
-        else if (hasInput)
-        {
-            // ปกติ: หันไปทางที่เดิน
-            Quaternion targetRot = Quaternion.LookRotation(moveDir);
-            transform.rotation = Quaternion.Slerp(transform.rotation, targetRot, rotationSpeed * Time.deltaTime);
         }
 
         // แรงโน้มถ่วง
@@ -152,6 +161,44 @@ public class PlayerController : MonoBehaviour
         // (moveDir เป็น normalized อยู่แล้ว ถ้าไม่กดปุ่มจะเป็น 0)
         Vector3 localDir = transform.InverseTransformDirection(moveDir);
 
+    }
+
+    Vector3 CameraForwardOnGround()
+    {
+        Vector3 dir = cameraTransform.forward;
+        dir.y = 0f;
+
+        if (dir.sqrMagnitude < 0.0001f)
+        {
+            dir = cameraTransform.up;
+            dir.y = 0f;
+        }
+
+        return dir.sqrMagnitude > 0.0001f ? dir.normalized : Vector3.forward;
+    }
+
+    Vector3 CameraRightOnGround()
+    {
+        Vector3 dir = cameraTransform.right;
+        dir.y = 0f;
+        return dir.sqrMagnitude > 0.0001f ? dir.normalized : Vector3.right;
+    }
+
+    Vector3 AimDirectionOnGround()
+    {
+        Camera cam = cameraTransform.GetComponent<Camera>();
+        if (cam == null) cam = Camera.main;
+        if (cam == null) return Vector3.zero;
+
+        Plane ground = new Plane(Vector3.up, transform.position);
+        Ray ray = cam.ScreenPointToRay(Input.mousePosition);
+
+        float hit;
+        if (!ground.Raycast(ray, out hit)) return Vector3.zero;
+
+        Vector3 dir = ray.GetPoint(hit) - transform.position;
+        dir.y = 0f;
+        return dir;
     }
 
     // 3) ยิงปืน
@@ -232,6 +279,8 @@ public class PlayerController : MonoBehaviour
 
         animator.SetBool(IsAimingHash, false);
         animator.SetFloat(SpeedHash, 0f);
+
+        if (upperBodyLayer >= 0) animator.SetLayerWeight(upperBodyLayer, 0f);
     }
 
     // เรียกจาก PlayerRespawn ตอนเกิดใหม่
@@ -244,6 +293,8 @@ public class PlayerController : MonoBehaviour
         currentAmmo = magazineSize;
         reserveAmmo = startReserveAmmo;
 
+        if (upperBodyLayer >= 0) animator.SetLayerWeight(upperBodyLayer, 1f);
+
         HealZone.ResetAll();
     }
 
@@ -251,5 +302,36 @@ public class PlayerController : MonoBehaviour
     {
         GUI.Label(new Rect(20, 20, 300, 30),
             isReloading ? "Reloading..." : $"Ammo: {currentAmmo} / {reserveAmmo}");
+
+        DrawCrosshair();
+    }
+
+    void DrawCrosshair()
+    {
+        Vector3 m = Input.mousePosition;
+        float x = m.x;
+        float y = Screen.height - m.y;
+
+        GUI.color = crosshairColor;
+
+        if (crosshairTexture != null)
+        {
+            float half = crosshairSize * 0.5f;
+            GUI.DrawTexture(new Rect(x - half, y - half, crosshairSize, crosshairSize), crosshairTexture);
+        }
+        else
+        {
+            float len = crosshairSize * 0.5f;
+            float gap = crosshairGap;
+            float t = crosshairThickness;
+            Texture2D w = Texture2D.whiteTexture;
+
+            GUI.DrawTexture(new Rect(x - len, y - t * 0.5f, len - gap, t), w);
+            GUI.DrawTexture(new Rect(x + gap, y - t * 0.5f, len - gap, t), w);
+            GUI.DrawTexture(new Rect(x - t * 0.5f, y - len, t, len - gap), w);
+            GUI.DrawTexture(new Rect(x - t * 0.5f, y + gap, t, len - gap), w);
+        }
+
+        GUI.color = Color.white;
     }
 }
