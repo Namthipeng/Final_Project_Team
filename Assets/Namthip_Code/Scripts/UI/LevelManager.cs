@@ -6,6 +6,10 @@ public class LevelManager : MonoBehaviour
     [Header("UI")]
     [SerializeField] private GameObject winPanel;
 
+    [Header("Win")]
+    [Tooltip("รอให้ศัตรูตัวสุดท้ายเล่นท่าตายจบก่อนค่อยหยุดเกมและขึ้นหน้าชนะ")]
+    [SerializeField] private float deathAnimationTime = 2.2f;
+
     [Header("Scenes")]
     [SerializeField] private string nextScene = "Level2";
     [SerializeField] private string menuScene = "MainMenu";
@@ -66,16 +70,17 @@ public class LevelManager : MonoBehaviour
         Debug.Log("[Level] WIN! panel=" + winPanel);
 
         won = true;
-        SfxLibrary.Win();
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-        Time.timeScale = 0f;
         StartCoroutine(ShowWinDelayed());
 
     }
     private System.Collections.IEnumerator ShowWinDelayed()
     {
-        yield return new WaitForSecondsRealtime(0.7f);   // รอให้เลิกคลิกยิงก่อน
+        yield return new WaitForSeconds(deathAnimationTime);
+
+        SfxLibrary.Win();
+        Time.timeScale = 0f;
         if (winPanel != null) winPanel.SetActive(true);
     }
 

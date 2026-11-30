@@ -21,6 +21,7 @@ public class Gun : MonoBehaviour
     private float nextFireTime;
     private bool aimingAtTarget;
     private Transform playerRoot;
+    private PlayerController owner;
     public bool AimingAtTarget => aimingAtTarget;
 
     private Vector3 MuzzlePos => muzzle != null ? muzzle.position : transform.position;
@@ -34,13 +35,14 @@ public class Gun : MonoBehaviour
         if (muzzleLight != null) muzzleLight.enabled = false;
         if (muzzle == null) muzzle = transform;
 
-        PlayerController owner = GetComponentInParent<PlayerController>();
+        owner = GetComponentInParent<PlayerController>();
         playerRoot = owner != null ? owner.transform : null;
     }
 
     private void Update()
     {
         if (cam == null || Mouse.current == null) return;
+        if (owner != null && (owner.IsReloading || owner.IsDead)) return;
 
         RaycastHit hover;
         aimingAtTarget = TryShotHit(out hover) && hover.collider.GetComponentInParent<Health>() != null;

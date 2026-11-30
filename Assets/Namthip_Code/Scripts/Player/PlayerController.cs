@@ -55,6 +55,9 @@ public class PlayerController : MonoBehaviour
     private int startReserveAmmo;
 
     private int upperBodyLayer = -1;
+    private int lastAmmo = -1;
+    private int lastReserve = -1;
+    private bool lastReloading;
 
     private static readonly int SpeedHash = Animator.StringToHash("Speed");
     private static readonly int IsAimingHash = Animator.StringToHash("IsAiming");
@@ -104,6 +107,17 @@ public class PlayerController : MonoBehaviour
         HandleMovement();
         HandleReload();
         HandleShoot();
+        ReportAmmo();
+    }
+
+    void ReportAmmo()
+    {
+        if (currentAmmo == lastAmmo && reserveAmmo == lastReserve && isReloading == lastReloading) return;
+
+        lastAmmo = currentAmmo;
+        lastReserve = reserveAmmo;
+        lastReloading = isReloading;
+        GameEvents.PlayerAmmoChanged(currentAmmo, reserveAmmo, isReloading);
     }
 
     // 1) เล็งปืน
@@ -219,7 +233,6 @@ public class PlayerController : MonoBehaviour
             currentAmmo--;
             animator.SetTrigger(ShootHash);
             SpawnBullet();
-            SfxLibrary.PlayerShoot();
         }
     }
 
@@ -300,9 +313,6 @@ public class PlayerController : MonoBehaviour
 
     void OnGUI()
     {
-        GUI.Label(new Rect(20, 20, 300, 30),
-            isReloading ? "Reloading..." : $"Ammo: {currentAmmo} / {reserveAmmo}");
-
         DrawCrosshair();
     }
 

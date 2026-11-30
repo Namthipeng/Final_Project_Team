@@ -6,8 +6,17 @@ public class PlayerFireEffect : MonoBehaviour
     [SerializeField] private float shakePower = 0.08f;
     [SerializeField] private float shakeDuration = 0.1f;
 
+    private PlayerController player;
+
+    private void Awake()
+    {
+        player = GetComponentInParent<PlayerController>();
+    }
+
     private void Update()
     {
+        if (player != null && (player.IsReloading || player.IsDead)) return;
+
         if (Input.GetMouseButtonDown(0))
         {
             muzzleFlash.Play();
