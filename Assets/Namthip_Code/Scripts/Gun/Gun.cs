@@ -6,7 +6,7 @@ public class Gun : MonoBehaviour
 {
     [Header("การยิง")]
     [SerializeField] private Camera cam;               // ว่างได้ จะใช้ Main Camera เอง
-    [SerializeField] private int damage = 50;          // ดาเมจต่อนัด
+    [SerializeField] private int damage = 40;          // ดาเมจต่อนัด
     [SerializeField] private float range = 100f;       // ระยะยิง นับจากปากกระบอก ไม่ใช่จากกล้อง
     [SerializeField] private float fireRate = 0.2f;    // เว้นกี่วินาทีต่อนัด
     [SerializeField] private LayerMask hitMask = ~0;   // ต้องรวมเลเยอร์กำแพง ไม่งั้นกระสุนทะลุ
